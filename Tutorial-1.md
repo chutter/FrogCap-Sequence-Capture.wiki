@@ -31,19 +31,11 @@ Are the two sets of reads for a given sample. Your "File" column value would the
 > ``Genus_species_sample_no1``
 
 
-The "Sample" column: What you would like your sample name to be. This will be used up to alignments and trees. Ensure that your samples all have unique names and are not contained within each other (e.g. Genus_species_0, Genus_species_01). Also exclude special characters and replace spaces with underscores. Hyphens are also ok. Example:
-
->Genus_species_sample-no1_L001_R1.fastq.gz
->
->Genus_species_sample-no1_L001_R2.fastq.gz
->
-Are the two sets of reads for a given sample. Your "File" column value would then be: 
->
->Genus_species_sample_no1
->
-The "Sample" Column would be: 
+The "Sample" column: What you would like your sample name to be. This will be used up to alignments and trees. Ensure that your samples all have unique names and are not contained within each other (e.g. Genus_species_0, Genus_species_01). Also exclude special characters and replace spaces with underscores. Hyphens are also ok. 
+In this example, the "Sample" Column would be: 
 >
 >Spinomantis_elegans_CRH111
+>
 
 All put together:
 
