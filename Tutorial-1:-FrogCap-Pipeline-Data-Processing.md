@@ -1,4 +1,3 @@
-# Tutorial 1: FrogCap Pipeline Data Processing 
 
 This section will guide you through the processing of your raw data into assembled contigs for each of your samples. 
 
