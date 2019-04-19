@@ -28,8 +28,6 @@ The FrogCap pipeline uses R as a wrapper to run multiple programs across all of 
 * **anaconda**: https://www.anaconda.com/distribution/
 
 
-***
-
 ## Download and organize required files
 
 DOWNLOAD HERE
@@ -37,7 +35,6 @@ DOWNLOAD HERE
 Note the probe set and version you are using in the "Probe_Sets" folder, and use those locus files only. The "Contamination_Genomes" folder contains genomes of potential contaminants from outside organisms. If you do not wish to use these, just delete or not include the folder and the scripts will ignore that step (not recommended).  
 
 
-***
 ## Create simple configuration file
 
 The configuration file is quite simple for the FrogCap pipeline to function properly, and can even be excluded. Fastp trims the raw reads of adapters without needing a file of adapter sequences or barcodes, as it can detect adapter contamination algorithmically. 
