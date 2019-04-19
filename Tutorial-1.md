@@ -8,27 +8,37 @@ This section will guide you through the processing of your raw data into assembl
 The FrogCap pipeline uses R as a wrapper to run multiple programs across all of the samples in the dataset, rather than on at a time. It also organizes and moves files around, deletes temporary files, and keeps your data and workflow organized. Later tutorials in the pipeline will use specific packages from R and BIOCONDUCTOR. 
 
 
-The main scripting language used for this pipeline: 
+1. The main scripting language used for this pipeline: 
 
-**R statistical software**: https://www.r-project.org
+* **R statistical software**: https://www.r-project.org
 
-Removal of adapter contamination and low quality bases:
+2. Removal of adapter contamination and low quality bases:
 
-**Fastp**: https://github.com/OpenGene/fastp
+* **Fastp**: https://github.com/OpenGene/fastp
 
-Set of tools including short read matching and other processing tools: 
+3. Set of tools including short read matching and other processing tools: 
 
-**bbtools**: https://jgi.doe.gov/data-and-tools/bbtools/
+* **bbtools**: https://jgi.doe.gov/data-and-tools/bbtools/
 
-Program that assembles short-read Illumina read data into contigs: 
+4. Program that assembles short-read Illumina read data into contigs: 
 
-**Spades**: http://cab.spbu.ru/software/spades/
+* **Spades**: http://cab.spbu.ru/software/spades/
 
-Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies. 
+5. Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies. 
 
-**anaconda**: https://www.anaconda.com/distribution/
+* **anaconda**: https://www.anaconda.com/distribution/
 
 
+***
+
+## Download and organize required files
+
+DOWNLOAD HERE
+
+Note the probe set and version you are using in the "Probe_Sets" folder, and use those locus files only. The "Contamination_Genomes" folder contains genomes of potential contaminants from outside organisms. If you do not wish to use these, just delete or not include the folder and the scripts will ignore that step (not recommended).  
+
+
+***
 ## Create simple configuration file
 
 The configuration file is quite simple for the FrogCap pipeline to function properly, and can even be excluded. Fastp trims the raw reads of adapters without needing a file of adapter sequences or barcodes, as it can detect adapter contamination algorithmically. 
