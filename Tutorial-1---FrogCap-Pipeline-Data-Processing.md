@@ -228,7 +228,7 @@ When finished editing, run the script using the "Rscript" terminal command which
 
 ```
 
-This script takes about a 30-45 minutes a sample using the threads and memory from above. When completed, it should create one new directory, as shown here:
+This script can take up to 10 hours a sample, but averages around 2-3 (using the threads and memory from above). Its also possible to run multiple instances of the script on a subset of the samples to speed things along. When completed, it should create three new files and one new directory, as shown here:
 
 
 ```
