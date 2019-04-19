@@ -1,4 +1,4 @@
-`jkl`# Tutorial 1: Data processing 
+# Tutorial 1: Data processing 
 
 This section will guide you through the processing of your raw data into assembled contigs for each of your samples. 
 
@@ -22,9 +22,9 @@ This is the "File_rename.csv" file, which has only two columns: File and Sample.
 
 The "File" column: the unique string that is part of the file name for the two read pairs, while excluding read information. Example:
 
-`Genus_species_sample-no1_L001_R1.fastq.gz
+`Genus_species_sample-no1_L001_R1.fastq.gz`
 
-Genus_species_sample-no1_L001_R2.fastq.gz
+`Genus_species_sample-no1_L001_R2.fastq.gz`
 
 Are the two sets of reads for a given sample. Your "File" column value would then be: 
 
