@@ -72,13 +72,14 @@ Genus_species_sample_no2 | Aglyptodactylus_securifer_CRH1644
 Genus_species_sample_no3 | Boophis_burgeri_CRH0481
 Genus_species_sample_no4 | Mantidactylus_femoralis_CRH2340
 
+
 ## Raw data input 
 
 Finally, before running the FrogCap pipeline scripts, the input files must be organized in a specific way. First, create a directory and name it after the project name. Second, put the newly created "File_rename.csv", the downloaded and unzipped folder of "FrogCap_Files", and finally the demultiplexed raw reads in a folder named "raw_data". An example of the file structure is shown below.
 
 
 ```
-     /Your_Project_Name
+     /Project_Name
       ├── /raw_data
       │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
       │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
@@ -136,7 +137,7 @@ When finished editing, run the script using the "Rscript" terminal command which
 This script takes about a 30-45 minutes a sample using the threads and memory from above. When completed, it should create several types of new files and directories, as shown here:
 
 ```
-     /Your_Project_Name
+     /Project_Name
       ├── /raw_data
       ├── File_rename.csv
       ├── /FrogCap_Files
@@ -156,6 +157,11 @@ Inside the Processed_Samples directory is a directory for every sample. In each 
 ```
 
      /Sample_Name_ID
+      ├── /reports
+      │   ├── read_merging_stats.csv
+      │   ├── cleaned-reads-snp_stats.csv
+      │   ├── Adapter_trimming_fastp.html
+      │   └── Adapter_trimming_fastp.json
       ├── /assembly-reads
       │   ├── Sample_name_ID_READ1.fastq.gz
       │   ├── Sample_name_ID_READ2.fastq.gz
@@ -171,18 +177,72 @@ Inside the Processed_Samples directory is a directory for every sample. In each 
 
 ```
 
+The directories contains reads filtered differently for different types of analyses:
+
+* assembly-reads: these reads are for SPades to assemble. They have been cleaned, filtered, and merged. 
+
+* cleaned-reads-snp: these reads are for downstream SNP calling analyses. They have only been cleaned. 
+
+* raw-reads-symlink: these are symlinks (i.e. shortcuts) to your raw reads and don't use up much space. 
+
+* QC-files: Summary files from processing steps, and other summary statistics will be placed here. 
 
 
+## Assemble the processed reads [R script 02_Assemble_Spades.R]
 
-## Assemble the processed reads [R script 01_Pre_Process_Reads.R]
+After cleaning and filtering from the previous step, the second script will assemble the cleaned reads. The name of the script that will be used is "02_Assemble_Spades.R"
 
-The first script that will be used is "01_Pre_Process_Reads.R"
 
+```
+
+##########################################################################################################
+#Parameter setups. Only edit values here. 
+##########################################################################################################
+
+#Set up parameters
+threads<-"8"
+mem<-"80"
+
+#Directory where the "Processed_Samples" Folder is located
+work.dir<-"/home/Project_Name"
+
+######################## Probably shouldn't change these 
+#Choose which directory to use for assembly:
+#aseembly-reads = recommended assembly reads directory (default)
+#cleaned-reads-snp = if the assembly_reads are too aggressively filtered. 
+read.dir<-"assembly-reads"
+out.dir<-"Assembled_Contigs"
+in.dir<-"Processed_Samples"
+clean<-"True" #Deletes intermediate files, recommended
+
+```
+
+In the "Probably shouldn't change these" section, changing the assembly directory from the "assembly-reads" to the "cleaned-reads-snp" can help in situations where the "assembly-reads" give poor results. This can happen when the raw data is low depth of coverage and quality. The other folders are existing directory names if they have been changed from the defaults. "Clean" will remove intermediate assembly files, only change if you need a specific output file. 
+
+
+When finished editing, run the script using the "Rscript" terminal command which installs alongside R. This can be done manually in the terminal window or added as the command in a cluster file. 
+
+```
+
+> Rscript 02_Assemble_Spades.R
+
+```
+
+This script takes about a 30-45 minutes a sample using the threads and memory from above. When completed, it should create one new directory, as shown here:
 
 
 ```
 
      /Sample_Name_ID
+      ├── /reports
+      │   ├── assembly-reads_stats.csv *** NEW
+      │   ├── read_merging_stats.csv
+      │   ├── cleaned-reads-snp_stats.csv
+      │   ├── Adapter_trimming_fastp.html
+      │   └── Adapter_trimming_fastp.json
+      ├── /assembled-contigs *** NEW
+      │   ├── Sample_name_ID_contigs.fa *** NEW
+      │   └── Sample_name_ID_dipcontigs.fa *** NEW
       ├── /assembly-reads
       │   ├── Sample_name_ID_READ1.fastq.gz
       │   ├── Sample_name_ID_READ2.fastq.gz
@@ -197,3 +257,7 @@ The first script that will be used is "01_Pre_Process_Reads.R"
 */ denotes directory
 
 ```
+
+ Yaaasss
+
+
