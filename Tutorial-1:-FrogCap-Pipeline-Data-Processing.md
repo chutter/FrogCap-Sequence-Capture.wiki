@@ -1,4 +1,4 @@
-# Tutorial 1: Data processing 
+# Tutorial 1: FrogCap Pipeline Data Processing 
 
 This section will guide you through the processing of your raw data into assembled contigs for each of your samples. 
 
@@ -264,4 +264,3 @@ The Assembly run generated a statistics file in the "reports" folder and a new f
 These two scripts can be run on any number of samples in any combination. However, when done with Tutorial 1, you will need to select your definitive sample set for alignment for Tutorial 2. 
 
  Yaaasss
-
