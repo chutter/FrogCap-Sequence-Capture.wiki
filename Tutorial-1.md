@@ -76,25 +76,113 @@ Genus_species_sample_no4 | Mantidactylus_femoralis_CRH2340
 
 Finally, before running the FrogCap pipeline scripts, the input files must be organized in a specific way. First, create a directory and name it after the project name. Second, put the newly created "File_rename.csv", the downloaded and unzipped folder of "FrogCap_Files", and finally the demultiplexed raw reads in a folder named "raw_data". An example of the file structure is shown below.
 
->
-> /Your_Project_Name
-> ├── /raw_data
-> │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
-> │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
-> │   ├── Boophis_burgeri_CRH0481_R1.fastq.gz
-> │   ├── Boophis_burgeri_CRH0481_R2.fastq.gz
-> │   ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
-> │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
-> │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
-> │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
-> ├── File_rename.csv
-> └── /FrogCap_Files
->
+
+```
+     /Your_Project_Name
+      ├── /raw_data
+      │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
+      │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
+      │   ├── Boophis_burgeri_CRH0481_R1.fastq.gz
+      │   ├── Boophis_burgeri_CRH0481_R2.fastq.gz
+      │   ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
+      │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
+      │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
+      │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
+      ├── File_rename.csv
+      └── /FrogCap_Files
+
+*/ denotes directory
+
+```
 
 
+## Preprocess the Reads [R script 01_Pre_Process_Reads.R]
 
-## Prepare sample name file 
+The first script that will be used is "01_Pre_Process_Reads.R"
+
+```
+
+##########################################################################################################
+#Parameter setups. Only edit values here. 
+##########################################################################################################
+
+#Cluster
+work.dir<-"/home/Project_Name"
+raw.dir<-"/home/Project_Name/raw_reads"
+decontam.path<-"/home/Project_Name/FrogCap_Files/Contamination_Genomes" #folder of contaminants I gave
+
+#Various settings of choice
+#Sample file
+# "File" column for you file name
+# "Sample" column should correspond to the file name for each samples set of reads e.g. "CRH01"
+sample.file<-"File_rename.csv" #two column file with "File" and "Sample"
+out.dir<-"Processed_Samples" #I would keep this name. 
+threads<-10 #number of threads, 8-10 is a recommended amount
+mem<-"80g" #need the "g' character here
+
+```
+
+This section is the only section that needs editing. Namely, the directories should be the full path to make things go smoother. Also note the threads and memory that can be adjusted. 
 
 
+When finished editing, run the script using the "Rscript" terminal command which installs alongside R. This can be done manually in the terminal window or added as the command in a cluster file. 
 
-##
+```
+
+> Rscript 01_Pre_Process_Reads.R
+
+```
+
+This script takes about a 30-45 minutes a sample using the threads and memory from above. When completed, it should create several types of new files and directories, as shown here:
+
+```
+     /Your_Project_Name
+      ├── /raw_data
+      ├── File_rename.csv
+      ├── /FrogCap_Files
+      └── /Processed_Samples
+          ├── /Spinomantis_elegans_CRH111
+          ├── /Boophis_burgeri_CRH0481
+          ├── /Aglyptodactylus_securifer_CRH1644
+          └── /Mantidactylus_femoralis_CRH2340
+
+*/ denotes directory
+
+```
+
+Inside the Processed_Samples directory is a directory for every sample. In each of these sample directory are the processed reads and each sample should have the following files: 
+
+
+```
+
+     /Your_Project_Name
+      ├── /raw_data
+      ├── File_rename.csv
+      ├── /FrogCap_Files
+      └── /Processed_Samples
+          ├── /Spinomantis_elegans_CRH111
+          ├── /Boophis_burgeri_CRH0481
+          ├── /Aglyptodactylus_securifer_CRH1644
+          └── /Mantidactylus_femoralis_CRH2340
+
+*/ denotes directory
+
+```
+
+
+      │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
+      │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
+      │   ├── Boophis_burgeri_CRH0481_R1.fastq.gz
+      │   ├── Boophis_burgeri_CRH0481_R2.fastq.gz
+      │   ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
+      │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
+      │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
+      │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
+
+## Assemble the processed reads [R script 01_Pre_Process_Reads.R]
+
+The first script that will be used is "01_Pre_Process_Reads.R"
+
+```
+
+
