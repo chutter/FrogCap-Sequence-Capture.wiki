@@ -2,7 +2,7 @@
 This section will guide you through the processing of your raw data into assembled contigs for each of your samples. 
 
 
-## Prerequisite software 
+## Required software 
 
 The FrogCap pipeline uses R as a wrapper to run multiple programs across all of the samples in the dataset, rather than on at a time. It also organizes and moves files around, deletes temporary files, and keeps your data and workflow organized. Later tutorials in the pipeline will use specific packages from R and BIOCONDUCTOR. 
 
