@@ -155,34 +155,45 @@ Inside the Processed_Samples directory is a directory for every sample. In each 
 
 ```
 
-     /Your_Project_Name
-      ├── /raw_data
-      ├── File_rename.csv
-      ├── /FrogCap_Files
-      └── /Processed_Samples
-          ├── /Spinomantis_elegans_CRH111
-          ├── /Boophis_burgeri_CRH0481
-          ├── /Aglyptodactylus_securifer_CRH1644
-          └── /Mantidactylus_femoralis_CRH2340
+     /Sample_Name_ID
+      ├── /assembly-reads
+      │   ├── Sample_name_ID_READ1.fastq.gz
+      │   ├── Sample_name_ID_READ2.fastq.gz
+      │   └── Sample_name_ID_singletons.fastq.gz
+      ├── /cleaned-reads-snp
+      │   ├── Sample_name_ID_READ1.fastq.gz
+      │   └── Sample_name_ID_READ2.fastq.gz
+      └── /raw-reads-symlink
+          ├── Sample_name_ID_READ1.fastq.gz
+          └── Sample_name_ID_READ2.fastq.gz
 
 */ denotes directory
 
 ```
 
 
-      │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
-      │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
-      │   ├── Boophis_burgeri_CRH0481_R1.fastq.gz
-      │   ├── Boophis_burgeri_CRH0481_R2.fastq.gz
-      │   ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
-      │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
-      │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
-      │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
+
 
 ## Assemble the processed reads [R script 01_Pre_Process_Reads.R]
 
 The first script that will be used is "01_Pre_Process_Reads.R"
 
+
+
 ```
 
+     /Sample_Name_ID
+      ├── /assembly-reads
+      │   ├── Sample_name_ID_READ1.fastq.gz
+      │   ├── Sample_name_ID_READ2.fastq.gz
+      │   └── Sample_name_ID_singletons.fastq.gz
+      ├── /cleaned-reads-snp
+      │   ├── Sample_name_ID_READ1.fastq.gz
+      │   └── Sample_name_ID_READ2.fastq.gz
+      └── /raw-reads-symlink
+          ├── Sample_name_ID_READ1.fastq.gz
+          └── Sample_name_ID_READ2.fastq.gz
 
+*/ denotes directory
+
+```
