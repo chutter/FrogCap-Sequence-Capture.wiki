@@ -5,6 +5,13 @@ This section will guide you through the processing of your raw data into assembl
 
 ## Prerequisite software 
 
+The FrogCap pipeline uses R as a wrapper to run multiple programs across all of the samples in the dataset, rather than on at a time. It also organizes and moves files around, deletes temporary files, and keeps your data and workflow organized. Later tutorials in the pipeline will use specific packages from R and BIOCONDUCTOR. 
+
+
+The main scripting language used for this pipeline: 
+
+**R statistical software**: https://www.r-project.org
+
 Removal of adapter contamination and low quality bases:
 
 **Fastp**: https://github.com/OpenGene/fastp
@@ -12,6 +19,14 @@ Removal of adapter contamination and low quality bases:
 Set of tools including short read matching and other processing tools: 
 
 **bbtools**: https://jgi.doe.gov/data-and-tools/bbtools/
+
+Program that assembles short-read Illumina read data into contigs: 
+
+**Spades**: http://cab.spbu.ru/software/spades/
+
+Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies. 
+
+**anaconda**: https://www.anaconda.com/distribution/
 
 
 ## Create simple configuration file
@@ -50,6 +65,7 @@ Genus_species_sample_no3 | Boophis_burgeri_CRH0481
 
 ## Raw data input 
 
+#Step 3: put Contamination_Genomes folder somewhere and note the directory.
 
 
 
