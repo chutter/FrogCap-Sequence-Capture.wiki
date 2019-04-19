@@ -70,13 +70,26 @@ File | Sample
 Genus_species_sample_no1 | Spinomantis_elegans_CRH111
 Genus_species_sample_no2 | Aglyptodactylus_securifer_CRH1644
 Genus_species_sample_no3 | Boophis_burgeri_CRH0481
-
-
+Genus_species_sample_no4 | Mantidactylus_femoralis_CRH2340
 
 ## Raw data input 
 
-#Step 3: put Contamination_Genomes folder somewhere and note the directory.
+Finally, before running the FrogCap pipeline scripts, the input files must be organized in a specific way. First, create a directory and name it after the project name. Second, put the newly created "File_rename.csv", the downloaded and unzipped folder of "FrogCap_Files", and finally the demultiplexed raw reads in a folder named "raw_data". An example of the file structure is shown below.
 
+>
+> /Your_Project_Name
+> ├── /raw_data
+> │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
+> │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
+> │   ├── Boophis_burgeri_CRH0481_R1.fastq.gz
+> │   ├── Boophis_burgeri_CRH0481_R2.fastq.gz
+> │   ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
+> │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
+> │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
+> │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
+> ├── File_rename.csv
+> └── /FrogCap_Files
+>
 
 
 
