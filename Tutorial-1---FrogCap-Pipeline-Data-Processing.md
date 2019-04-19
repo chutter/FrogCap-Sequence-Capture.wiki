@@ -99,7 +99,7 @@ Finally, before running the FrogCap pipeline scripts, the input files must be or
 
 ## Preprocess the Reads [R script 01_Pre_Process_Reads.R]
 
-The first script that will be used is "01_Pre_Process_Reads.R"
+The first script that will be used is "01_Pre_Process_Reads.R". Open this script in any text or R editor to edit the run parameters. 
 
 ```
 
@@ -190,7 +190,7 @@ The directories contains reads filtered differently for different types of analy
 
 ## Assemble the processed reads [R script 02_Assemble_Spades.R]
 
-After cleaning and filtering from the previous step, the second script will assemble the cleaned reads. The name of the script that will be used is "02_Assemble_Spades.R"
+After cleaning and filtering from the previous step, the second script will assemble the cleaned reads. The name of the script that will be used is "02_Assemble_Spades.R". Open this script in any text or R editor to edit the run parameters. 
 
 
 ```
@@ -258,6 +258,10 @@ This script takes about a 30-45 minutes a sample using the threads and memory fr
 
 ```
 
- Yaaasss
+The Assembly run generated a statistics file in the "reports" folder and a new folder "assembled-contigs". This folder has two new files: the "_contigs.fa" file are the Spades assembled contigs while the "_dipcontigs.fa" file are the regular contigs where contigs from the same haplotype are merged together to create a "haplocontig". 
 
+
+These two scripts can be run on any number of samples in any combination. However, when done with Tutorial 1, you will need to select your definitive sample set for alignment for Tutorial 2. 
+
+ Yaaasss
 
