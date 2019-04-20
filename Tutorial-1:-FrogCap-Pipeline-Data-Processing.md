@@ -75,6 +75,7 @@ Note that the columns will not be the same if the sample name is not contained i
 > ``CRH111_AX1212_L001_R1.fastq.gz``
 
 
+
 File | Sample
 ------|:--------:|
 CRH111_AX1212 | Spinomantis_elegans_CRH111
