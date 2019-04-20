@@ -23,7 +23,7 @@ The FrogCap pipeline uses R as a wrapper to run multiple programs across all of 
 
 * **Spades**: http://cab.spbu.ru/software/spades/
 
-5. Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies. 
+5. Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies, and using R on a cluster. Above, fastp can be downloaded through anaconda, while the remaining programs should be downloaded and installed via the programs' instructions. Finally, the programs being used should be placed into your $PATH (i.e. .bash_rc file). 
 
 * **anaconda**: https://www.anaconda.com/distribution/
 
@@ -43,13 +43,13 @@ This is the "File_rename.csv" file, which has only two columns: File and Sample.
 
 The "File" column: the unique string that is part of the file name for the two read pairs, while excluding read information. Example:
 
-> ``Genus_species_sample-no1_L001_R1.fastq.gz``
+> ``Spinomantis_elegans_CRH111_AX1212_L001_R1.fastq.gz``
 
-> ``Genus_species_sample-no1_L001_R2.fastq.gz``
+> ``Spinomantis_elegans_CRH111_AX1212_L001_R2.fastq.gz``
 
 Are the two sets of reads for a given sample. Your "File" column value would then be:
 
-> ``Genus_species_sample_no1``
+> ``Spinomantis_elegans_CRH111``(or Spinomantis_elegans_CRH111_AX1212; both will work)
 
 
 The "Sample" column: What you would like your sample name to be. This will be used up to alignments and trees. Ensure that your samples all have unique names and are not contained within each other (e.g. Genus_species_0, Genus_species_01). Also exclude special characters and replace spaces with underscores. Hyphens are also ok. 
@@ -63,10 +63,24 @@ All put together:
 
 File | Sample
 ------|:--------:|
-Genus_species_sample_no1 | Spinomantis_elegans_CRH111
-Genus_species_sample_no2 | Aglyptodactylus_securifer_CRH1644
-Genus_species_sample_no3 | Boophis_burgeri_CRH0481
-Genus_species_sample_no4 | Mantidactylus_femoralis_CRH2340
+Spinomantis_elegans_CRH111 | Spinomantis_elegans_CRH111
+Aglyptodactylus_securifer_CRH1644 | Aglyptodactylus_securifer_CRH1644
+Boophis_burgeri_CRH0481 | Boophis_burgeri_CRH0481
+Mantidactylus_femoralis_CRH2340 | Mantidactylus_femoralis_CRH2340
+
+Note that the columns will not be the same if the sample name is not contained in your file name. This may look like: 
+
+> ``CRH111_AX1212_L001_R1.fastq.gz``
+
+> ``CRH111_AX1212_L001_R1.fastq.gz``
+
+
+File | Sample
+------|:--------:|
+CRH111_AX1212 | Spinomantis_elegans_CRH111
+CRH1644_AX1212 | Aglyptodactylus_securifer_CRH1644
+CRH0481_AX1212 | Boophis_burgeri_CRH0481
+CRH2340_AX1212 | Mantidactylus_femoralis_CRH2340
 
 
 ## Raw data input 
