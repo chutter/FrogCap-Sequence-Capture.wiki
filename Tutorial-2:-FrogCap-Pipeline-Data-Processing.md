@@ -1,5 +1,5 @@
 
-This section will guide you through the processing of your raw data into assembled contigs for each of your samples. 
+This tutorial will guide you through the processing of your raw data into assembled contigs for each of your samples. 
 
 ## Create simple configuration file
 
