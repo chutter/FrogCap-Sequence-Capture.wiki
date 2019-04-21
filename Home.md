@@ -4,8 +4,10 @@ Welcome to the FrogCap sequence capture tutorial section! Here you will find tut
 
 ## Tutorials 
 
-[Tutorial 1: Data preprocessing (cleaning raw reads, decontamination, assembly)](https://github.com/chutter/FrogCap-Sequence-Capture/wiki/Tutorial-1:-FrogCap-Pipeline-Data-Processing)
+[Tutorial 1: Cluster and program setup (cleaning raw reads, decontamination, assembly)](https://github.com/chutter/FrogCap-Sequence-Capture/wiki/Tutorial-1:-FrogCap-Pipeline-Data-Processing)
 
-Tutorial 2: Data alignment (target marker matching, alignment, alignment filtering)
+[Tutorial 2: Data preprocessing (cleaning raw reads, decontamination, assembly)](https://github.com/chutter/FrogCap-Sequence-Capture/wiki/Tutorial-1:-FrogCap-Pipeline-Data-Processing)
 
-Tutorial 3: Tree estimation (gene trees, concatenation, species trees)
+Tutorial 3: Data alignment (target marker matching, alignment, alignment filtering)
+
+Tutorial 4: Tree estimation (gene trees, concatenation, species trees)
