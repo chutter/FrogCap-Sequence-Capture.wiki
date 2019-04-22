@@ -1,12 +1,16 @@
 
 ## Required software 
 
-The FrogCap pipeline uses R as a wrapper to run multiple programs across all of the samples in the dataset, rather than on at a time. It also organizes and moves files around, deletes temporary files, and keeps your data and workflow organized. Later tutorials in the pipeline will use specific packages from R and BIOCONDUCTOR. 
+The FrogCap pipeline uses R as a wrapper to run multiple programs across all of the samples in the dataset, rather than one at a time. It also organizes and moves files around, deletes temporary files, and keeps your data and workflow organized. Later tutorials in the pipeline will use specific packages from R and BIOCONDUCTOR. 
 
+***
 
-1. The main scripting language used for this pipeline: 
+1. Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies, and using R on a cluster. Above, fastp can be downloaded through anaconda, while the remaining programs should be downloaded and installed via the programs' instructions. Finally, the programs being used should be placed into your $PATH (i.e. .bash_rc file). 
 
-* **R statistical software**: https://www.r-project.org
+* **anaconda**: https://www.anaconda.com/distribution/
+
+Everything below can be installed via Anaconda. Links are provided in case the Anaconda install does not work or Anaconda is not being used. 
+
 
 2. Removal of adapter contamination and low quality bases:
 
@@ -20,37 +24,98 @@ The FrogCap pipeline uses R as a wrapper to run multiple programs across all of 
 
 * **Spades**: http://cab.spbu.ru/software/spades/
 
-5. Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies, and using R on a cluster. Above, fastp can be downloaded through anaconda, while the remaining programs should be downloaded and installed via the programs' instructions. Finally, the programs being used should be placed into your $PATH (i.e. .bash_rc file). 
+5. Alignment of sequence data: 
 
-* **anaconda**: https://www.anaconda.com/distribution/
+* **MAFFT V7**: https://mafft.cbrc.jp/alignment/software/
+
+6. Concatenation and data manipulation: 
+
+* **AMAS**: https://github.com/marekborowiec/AMAS
+
+7. Trimming of sequence alignments: 
+
+* **TRIMAL**: http://trimal.cgenomics.org
+
+8. The main scripting language used for this pipeline: 
+
+* **R statistical software**: https://www.r-project.org
+
+Required core R packages
+* ape
+* seqinr
+* stringr
+* data.table
+
+Required BIOCONDUCTOR R packages
+* GenomicRanges
+* Biostrings
+* Rsamtools
 
 
 ## Download and organize required files
 
-DOWNLOAD HERE
+DOWNLOAD LINK COMING SOON (available upon request also)
 
 Note the probe set and version you are using in the "Probe_Sets" folder, and use those locus files only. The "Contamination_Genomes" folder contains genomes of potential contaminants from outside organisms. If you do not wish to use these, just delete or not include the folder and the scripts will ignore that step (not recommended).  
 
 
-## Create new anaconda environment
+## Create new Anaconda environment
 
-conda create --prefix $WORK/conda/FrogCap
+On clusters, an efficient method of managing software is through Anaconda. Anaconda allows separate environments to be created for specific purposes, as dependencies can conflict and cause everything to stop working. 
 
-source activate /panfs/pfs.local/work/bi/c111h652/conda/FrogCap
+After installing Anaconda, create a new environment as shown below. "--prefix" is the path to your environment, where here I chose $WORK because Anaconda generates a large number of files and $HOME has a file number limit. If your cluster has the same restriction, you should also install everything in $WORK (or elsewhere). "conda" is next the folder that will contain several different environments, and "FrogCap" will be the name of this current environment. Finally, "source activate" will activate the new environment, so that new programs can be installed. 
 
-#=setup channels (has to be in this order)
+>
+> conda create --prefix $WORK/conda/FrogCap
+>
+> source activate $WORK/conda/FrogCap
+>
 
-conda config --add channels bioconda
+Next, set up the channels where Anaconda will look for programs to be downloaded. Input the "conda config" commands in that order, as multiple programs are available in different repositories, but can sometimes be outdated. This order ensures the most recent versions are installed. 
 
-conda config --add channels conda-forge
+>
+> conda config --add channels bioconda
+>
+> conda config --add channels conda-forge
+>
+> conda config --add channels defaults
+>
 
-conda config --add channels defaults
+Install all the programs available on Anaconda as shown here: 
 
-#install R 
+>
+> conda install -c r r-base
+>
+> conda install -c bioconda amas fastp mafft trimal bbmap spades
+>
 
-conda install -c r r-base
+Finally, install all the R packages required by FrogCap: 
+
+>
+> conda install -c r r-stringr
+> conda install -c conda-forge r-ape r-seqinr r-data.table
+> conda install -c bioconda bioconductor-genomicranges bioconductor-biostrings bioconductor-rsamtools
+>
+
+Note that programs should be grouped together as shown to ensure that the correct dependencies are installed and not later overwritten. 
 
 
-conda install -c bioconda fastp
+## Download and install programs to your $PATH 
 
-conda install -c bioconda bioconductor-genomicranges
+Some programs may need to be downloaded and manually compiled and placed into your $PATH variable if Anaconda fails to install it or a dependency is changed and breaks the program. Alternatively, if Anaconda is not being used, you will have to do this manually for each program. On OSX and Linux, there should be a file called ".bashrc" or ".bash_profile" that has a list of your programs and their absolute paths (i.e. location on the computer), which the terminal uses to locate the program when its name is entered. 
+
+For example, in my $HOME directory on our cluster, I have a folder called "programs" to store programs I have downloaded not available on anaconda. 
+
+Installing bbmap:
+
+After downloading and unzipping the bbmap folder, open the ".bashrc" or ".bash_profile" file and enter:
+
+>
+> PATH="/home/c111h652/programs/bbmap:$PATH” 
+>
+
+Where the bbmap folder contains all the downloaded bbmap scripts. After restarting your terminal session (the loads on terminal startup), you should now be able to run bbmap from any directory. 
+
+
+
+
