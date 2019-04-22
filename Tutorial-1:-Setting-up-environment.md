@@ -93,7 +93,9 @@ Finally, install all the R packages required by FrogCap:
 
 >
 > conda install -c r r-stringr
+>
 > conda install -c conda-forge r-ape r-seqinr r-data.table
+>
 > conda install -c bioconda bioconductor-genomicranges bioconductor-biostrings bioconductor-rsamtools
 >
 
