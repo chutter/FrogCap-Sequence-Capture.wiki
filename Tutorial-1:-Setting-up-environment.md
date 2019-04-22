@@ -5,7 +5,7 @@ The FrogCap pipeline uses R as a wrapper to run multiple programs across all of 
 
 ***
 
-1. Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies, and using R on a cluster. Above, fastp can be downloaded through anaconda, while the remaining programs should be downloaded and installed via the programs' instructions. Finally, the programs being used should be placed into your $PATH (i.e. .bash_rc file). 
+1. Essentially a program and package manager. Especially useful for switching between different environments where programs can have conflicting dependencies. Also makes using R on a cluster easier.
 
 * **anaconda**: https://www.anaconda.com/distribution/
 
