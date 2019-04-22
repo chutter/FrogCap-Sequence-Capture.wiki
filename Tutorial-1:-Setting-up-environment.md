@@ -86,7 +86,7 @@ Install all the programs available on Anaconda as shown here:
 >
 > conda install -c r r-base
 >
-> conda install -c bioconda amas fastp mafft trimal bbmap spades
+> conda install -c bioconda amas fastp mafft trimal bbmap
 >
 
 Finally, install all the R packages required by FrogCap: 
@@ -106,15 +106,15 @@ Some programs may need to be downloaded and manually compiled and placed into yo
 
 For example, in my $HOME directory on our cluster, I have a folder called "programs" to store programs I have downloaded not available on anaconda. 
 
-Installing bbmap:
+Installing Spades:
 
-After downloading and unzipping the bbmap folder, open the ".bashrc" or ".bash_profile" file and enter:
+After downloading and unzipping the spades folder, open the ".bashrc" or ".bash_profile" file and enter:
 
 >
-> PATH="/home/c111h652/programs/bbmap:$PATH” 
+> PATH="/home/c111h652/programs/spades:$PATH” 
 >
 
-Where the bbmap folder contains all the downloaded bbmap scripts. After restarting your terminal session (the loads on terminal startup), you should now be able to run bbmap from any directory. 
+Where the bbmap folder contains all the downloaded Spades scripts. After restarting your terminal session (the loads on terminal startup), you should now be able to run Spades from any directory. 
 
 
 
