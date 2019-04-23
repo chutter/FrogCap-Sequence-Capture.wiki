@@ -8,6 +8,6 @@ Welcome to the FrogCap sequence capture tutorial section! Here you will find tut
 
 [Tutorial 2: Data preprocessing (cleaning raw reads, decontamination, assembly)](https://github.com/chutter/FrogCap-Sequence-Capture/wiki/Tutorial-2---Data-Processing)
 
-Tutorial 3: Data alignment (target marker matching, alignment, alignment filtering)[https://github.com/chutter/FrogCap-Sequence-Capture/wiki/Tutorial-3---Marker-Matching-and-Alignment]
+[Tutorial 3: Data alignment (target marker matching, alignment, alignment filtering)](https://github.com/chutter/FrogCap-Sequence-Capture/wiki/Tutorial-3---Marker-Matching-and-Alignment)
 
 Tutorial 4: Tree estimation (gene trees, concatenation, species trees)
