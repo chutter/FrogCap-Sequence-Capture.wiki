@@ -29,6 +29,35 @@ This tutorial will guide you through matching assembled contigs to the target ma
 
 The configuration file is quite simple for the FrogCap pipeline to function properly, and can even be excluded. Fastp trims the raw reads of adapters without needing a file of adapter sequences or barcodes, as it can detect adapter contamination algorithmically. 
 
+>
+> ###############################################################################
+>
+> ###############################################################################
+>
+> ###################### PARAMETER SETUP SECTION        #########################
+>
+> ###############################################################################
+>
+> ###############################################################################
+>
+> ###### PARAMETER SETUP ####
+>
+> threads<-"8"
+>
+> min.taxa<-3 #min number taxa to keep an alignment
+>
+> #Cluster dirs
+>
+> species.loci<-"CONTIG-FILE-FROM-PREVIOUS-STEP.fa"  #The contig file output by the previous script 
+>
+> work.dir<-"/home/username/Main_Project_Directory"
+>
+> loci.file<-"/home/username/Main_Project_Directory/SELECT_YOUR_MARKER_FILE.fa" #Target loci file
+>
+> out.dir<-"/home/username/Main_Project_Directory/Alignments" #The name of the output directory
+>
+
+
 This is the "File_rename.csv" file, which has only two columns: File and Sample.
 
 The "File" column: the unique string that is part of the file name for the two read pairs, while excluding read information. Example:
