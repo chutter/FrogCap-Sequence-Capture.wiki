@@ -8,12 +8,11 @@ This tutorial will guide you through matching assembled contigs to the target ma
 After assembly, confirm that each sample folder has a new "assembled-contigs" folder present. In this folder are two files: the "_contigs.fa" file are the Spades assembled contigs while the "_dipcontigs.fa" file are the regular contigs where contigs from the same haplotype are merged together to create a "haplocontig" from the Dipspades function of Spades. The dipcontigs are typically used in this pipeline, as it prevents data from being discarded for having the appearance of a paralog. However, the pre-merged contigs are available also. 
 
 ```
-
-     /Sample_Name_ID
+     /Spinomantis_elegans_CRH111
       ├── /reports
       ├── /assembled-contigs *** NEW
-      │   ├── Sample_name_ID_contigs.fa *** NEW
-      │   └── Sample_name_ID_dipcontigs.fa *** NEW
+      │   ├── Spinomantis_elegans_CRH111_contigs.fa *** NEW
+      │   └── Spinomantis_elegans_CRH111_dipcontigs.fa *** NEW
       ├── /assembly-reads
       ├── /cleaned-reads-snp
       └── /raw-reads-symlink
@@ -26,7 +25,6 @@ Once you confirm that the assembly finished properly for each sample, check the 
 
 
 ```
-
      /Project_Name
       ├── /Assembled_Contigs *** NEW
       │   ├── Spinomantis_elegans_CRH111.fa *** NEW
@@ -48,7 +46,6 @@ First, locate the target marker fasta file (i.e. "Master_Hyloidea_All-Markers_Ap
 
 
 ```
-
 ##########################################################################################################
 #Parameter setups. Only edit values here. 
 ##########################################################################################################
@@ -72,20 +69,21 @@ loci.file<-"/home/username/Main_Project_Directory/SELECT_YOUR_MARKER_FILE.fa"
 When finished editing, run the script using the "Rscript" terminal command which installs alongside R. This can be done manually in the terminal window or added as the command in a cluster file. 
 
 ```
-
-> Rscript 03_Pre_Process_Reads.R
-
-```
-
-Show example of output files and explain them. 
+> Rscript 03_Probe_Matching.R
 
 ```
 
-     /Sample_Name_ID
+The marker matching script should take no longer than 3 hours unless you have a large number of samples. When it has finished, it should place two new files into each sample directory, in the "assembled-contigs" folder. The first, the "_orthologs.fa" file is the file of single-copy markers that will be used for alignment. The second file "_paralogs.fa" are potential paralogs, where more than 1 contig matched to the target marker. This could reflect poor assembly of that marker or a true paralog, and currently FrogCap does not use this file. In the future, FrogCap will include a paralog discovery tool to make these data usable. 
+
+
+```
+     /Spinomantis_elegans_CRH111
       ├── /reports
-      ├── /assembled-contigs *** NEW
-      │   ├── Sample_name_ID_contigs.fa *** NEW
-      │   └── Sample_name_ID_dipcontigs.fa *** NEW
+      ├── /assembled-contigs
+      │   ├── Spinomantis_elegans_CRH111_contigs.fa
+      │   ├── Spinomantis_elegans_CRH111_dipcontigs.fa
+      │   ├── Spinomantis_elegans_CRH111_orthologs.fa *** NEW
+      │   └── Spinomantis_elegans_CRH111_paralogs.fa *** NEW
       ├── /assembly-reads
       ├── /cleaned-reads-snp
       └── /raw-reads-symlink
@@ -93,6 +91,26 @@ Show example of output files and explain them.
 */ denotes directory
 
 ```
+
+Once you confirm that these new files are present, return to the "Project_Name" directory to check that two new files are present. The first, the "-sample-assessment.csv" file provides summary statistics for each sample. These statistics include the number of matching orthologous markers, the number of paralogs, and matching contig length stats. The second file, the "Project_Name_contigs.fa" file is all the matching marker data extracted from each samples contigs. This fasta file includes the sequence data and the sample name and marker name in the header. 
+
+
+```
+     /Project_Name
+      ├── /Assembled_Contigs
+      ├── /raw_data
+      ├── Project_Name_contigs.fa *** NEW
+      ├── Project_Name-sample-assessment.csv *** NEW
+      ├── File_rename.csv
+      ├── /FrogCap_Files
+      └── /Processed_Samples
+
+*/ denotes directory
+
+```
+
+After running "03_Marker_Matching.R" and obtaining the new contigs file for alignment, move onto the next step to align each marker. 
+
 
 ## Target Marker Alignment [04_Marker_Alignment.R]
 
@@ -151,6 +169,24 @@ Finally, before running the FrogCap pipeline scripts, the input files must be or
 
 ```
 
+Once you confirm that the assembly finished properly for each sample, check the "Project_Name" directory to check that the "Assembled_Contigs" folder is present and contains all of the samples that were assembled in the previous step. This is also the point where additional contigs from other assembly runs can be added in, as the sample contigs placed in the "Assembled_Contigs" folder will be the samples used for sequence alignment. 
+
+
+```
+     /Project_Name
+      ├── /Assembled_Contigs *** NEW
+      │   ├── Spinomantis_elegans_CRH111.fa *** NEW
+      │   ├── Boophis_burgeri_CRH0481.fa *** NEW
+      │   ├── Aglyptodactylus_securifer_CRH1644.fa *** NEW
+      │   └── Mantidactylus_femoralis_CRH2340.fa *** NEW
+      ├── /raw_data
+      ├── File_rename.csv
+      ├── /FrogCap_Files
+      └── /Processed_Samples
+
+*/ denotes directory
+
+```
 
 
 When finished editing, run the script using the "Rscript" terminal command which installs alongside R. This can be done manually in the terminal window or added as the command in a cluster file. 
