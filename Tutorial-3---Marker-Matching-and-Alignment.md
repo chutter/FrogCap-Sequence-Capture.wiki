@@ -5,7 +5,46 @@ This tutorial will guide you through matching assembled contigs to the target ma
 
 ## Target Marker Matching [R script 03_Probe_Matching.R]
 
-Insert explanation here!!
+After assembly, confirm that each sample folder has a new "assembled-contigs" folder present. In this folder are two files: the "_contigs.fa" file are the Spades assembled contigs while the "_dipcontigs.fa" file are the regular contigs where contigs from the same haplotype are merged together to create a "haplocontig" from the Dipspades function of Spades. The dipcontigs are typically used in this pipeline, as it prevents data from being discarded for having the appearance of a paralog. However, the pre-merged contigs are available also. 
+
+```
+
+     /Sample_Name_ID
+      ├── /reports
+      ├── /assembled-contigs *** NEW
+      │   ├── Sample_name_ID_contigs.fa *** NEW
+      │   └── Sample_name_ID_dipcontigs.fa *** NEW
+      ├── /assembly-reads
+      ├── /cleaned-reads-snp
+      └── /raw-reads-symlink
+
+*/ denotes directory
+
+```
+
+Once you confirm that the assembly finished properly for each sample, check the "Project_Name" directory to check that the "Assembled_Contigs" folder is present and contains all of the samples that were assembled in the previous step. This is also the point where additional contigs from other assembly runs can be added in, as the sample contigs placed in the "Assembled_Contigs" folder will be the samples used for sequence alignment. 
+
+
+```
+
+     /Project_Name
+      ├── /Assembled_Contigs *** NEW
+      │   ├── Spinomantis_elegans_CRH111.fa *** NEW
+      │   ├── Boophis_burgeri_CRH0481.fa *** NEW
+      │   ├── Aglyptodactylus_securifer_CRH1644.fa *** NEW
+      │   └── Mantidactylus_femoralis_CRH2340.fa *** NEW
+      ├── /raw_data
+      ├── File_rename.csv
+      ├── /FrogCap_Files
+      └── /Processed_Samples
+
+*/ denotes directory
+
+```
+
+Once all the data is together in the "Assembled_Contigs" (or other folder), everything is ready for target marker matching. This step uses BLAST and the target marker fasta file to match each samples' contigs to the target markers. This script will detect and save paralogs separately and create a single large fasta file of all the samples' matching contigs renamed to the target marker for alignment in the second step. 
+
+First, locate the target marker fasta file (i.e. "Master_Hyloidea_All-Markers_Apr21-2019.fa"), which will very soon all be publicly available. Second, edit the "03_Probe_Matching.R" R script, which will have this section: 
 
 
 ```
@@ -34,13 +73,26 @@ When finished editing, run the script using the "Rscript" terminal command which
 
 ```
 
-> Rscript 01_Pre_Process_Reads.R
+> Rscript 03_Pre_Process_Reads.R
 
 ```
 
 Show example of output files and explain them. 
 
+```
 
+     /Sample_Name_ID
+      ├── /reports
+      ├── /assembled-contigs *** NEW
+      │   ├── Sample_name_ID_contigs.fa *** NEW
+      │   └── Sample_name_ID_dipcontigs.fa *** NEW
+      ├── /assembly-reads
+      ├── /cleaned-reads-snp
+      └── /raw-reads-symlink
+
+*/ denotes directory
+
+```
 
 ## Target Marker Alignment [04_Marker_Alignment.R]
 
