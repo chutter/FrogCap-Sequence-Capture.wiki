@@ -86,7 +86,7 @@ Install all the programs available on Anaconda as shown here:
 >
 > conda install -c r r-base
 >
-> conda install -c bioconda amas fastp mafft trimal bbmap
+> conda install -c bioconda amas fastp mafft trimal bbmap blast
 >
 
 Finally, install all the R packages required by FrogCap: 
