@@ -9,34 +9,38 @@ The FrogCap pipeline uses R as a wrapper to run multiple programs across all of 
 
 * **anaconda**: https://www.anaconda.com/distribution/
 
+2. A program that matches sequence data to other sequence data.
+
+* **BLAST**: https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download
+
 Everything below can be installed via Anaconda. Links are provided in case the Anaconda install does not work or Anaconda is not being used. 
 
 
-2. Removal of adapter contamination and low quality bases:
+3. Removal of adapter contamination and low quality bases:
 
 * **Fastp**: https://github.com/OpenGene/fastp
 
-3. Set of tools including short read matching and other processing tools: 
+4. Set of tools including short read matching and other processing tools: 
 
 * **bbtools**: https://jgi.doe.gov/data-and-tools/bbtools/
 
-4. Program that assembles short-read Illumina read data into contigs: 
+5. Program that assembles short-read Illumina read data into contigs: 
 
 * **Spades**: http://cab.spbu.ru/software/spades/
 
-5. Alignment of sequence data: 
+6. Alignment of sequence data: 
 
 * **MAFFT V7**: https://mafft.cbrc.jp/alignment/software/
 
-6. Concatenation and data manipulation: 
+7. Concatenation and data manipulation: 
 
 * **AMAS**: https://github.com/marekborowiec/AMAS
 
-7. Trimming of sequence alignments: 
+8. Trimming of sequence alignments: 
 
 * **TRIMAL**: http://trimal.cgenomics.org
 
-8. The main scripting language used for this pipeline: 
+9. The main scripting language used for this pipeline: 
 
 * **R statistical software**: https://www.r-project.org
 
@@ -86,7 +90,7 @@ Install all the programs available on Anaconda as shown here:
 >
 > conda install -c r r-base
 >
-> conda install -c bioconda amas fastp mafft trimal bbmap blast
+> conda install -c bioconda amas fastp mafft trimal bbmap
 >
 
 Finally, install all the R packages required by FrogCap: 
@@ -104,20 +108,21 @@ Note that programs should be grouped together as shown to ensure that the correc
 
 ## Download and install programs to your $PATH 
 
+Note: Needed for Blast. 
+
 Some programs may need to be downloaded and manually compiled and placed into your $PATH variable if Anaconda fails to install it or a dependency is changed and breaks the program. Alternatively, if Anaconda is not being used, you will have to do this manually for each program. On OSX and Linux, there should be a file called ".bashrc" or ".bash_profile" that has a list of your programs and their absolute paths (i.e. location on the computer), which the terminal uses to locate the program when its name is entered. 
 
 For example, in my $HOME directory on our cluster, I have a folder called "programs" to store programs I have downloaded not available on anaconda. 
 
-Installing Spades:
+In particular, you should manually instal Blast, which for some reason breaks R in anaconda:
 
-After downloading and unzipping the spades folder, open the ".bashrc" or ".bash_profile" file and enter:
+After downloading and unzipping the Blast download folder, open the ".bashrc" or ".bash_profile" file and enter:
 
 >
-> PATH="/home/c111h652/programs/spades:$PATH” 
+> PATH="/home/c111h652/programs/blast-path:$PATH” 
 >
 
-Where the bbmap folder contains all the downloaded Spades scripts. After restarting your terminal session (the loads on terminal startup), you should now be able to run Spades from any directory. 
-
+Where the "blast-path" folder contains all the different Blast executables. After restarting your terminal session (the bash file loads on terminal startup), you should now be able to run Blast from any directory. 
 
 
 
