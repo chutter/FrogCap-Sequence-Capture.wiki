@@ -119,10 +119,9 @@ In particular, you should manually instal Blast, which for some reason breaks R 
 After downloading and unzipping the Blast download folder, open the ".bashrc" or ".bash_profile" file and enter:
 
 >
-> PATH="/home/c111h652/programs/blast-path:$PATH” 
+> PATH="/home/c111h652/programs/blast-path:$PATH"
 >
 
 Where the "blast-path" folder contains all the different Blast executables. After restarting your terminal session (the bash file loads on terminal startup), you should now be able to run Blast from any directory. 
-
 
 
