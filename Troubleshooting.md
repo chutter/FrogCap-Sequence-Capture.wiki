@@ -1,6 +1,8 @@
 This section contains random issues that have arisen, so something here may be helpful. 
 
-# Rename files that have a special character to remove special character. Uses Linux "rename" not perl. 
+# Rename files that have a special character
+
+This command rename files that have a special character to remove special character. Special characters (+/!@#$%^ etc) can cause problems in file names as many programs will not recognize them. Uses Linux "rename" not perl. 
 
 >
 > rename SPECIALCHAR _ *.fq
