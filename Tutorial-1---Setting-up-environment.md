@@ -13,7 +13,7 @@ The FrogCap pipeline uses R as a wrapper to run multiple programs across all of 
 
 * **BLAST**: https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download
 
-Everything below can be installed via Anaconda. Links are provided in case the Anaconda install does not work or Anaconda is not being used. 
+Everything below can be installed via Anaconda. Links are provided in case the Anaconda install does not work or Anaconda is not being used. Currently (May 10 2019) AMAS and BLAST should be installed manually as they do not function properly through Anaconda.
 
 
 3. Removal of adapter contamination and low quality bases:
