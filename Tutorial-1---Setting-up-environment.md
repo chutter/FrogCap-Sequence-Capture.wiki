@@ -108,7 +108,7 @@ Note that programs should be grouped together as shown to ensure that the correc
 
 ## Download and install programs to your $PATH 
 
-Note: Needed for Blast. 
+Note: Needed for Blast and AMAS since their Anaconda installations do not function properly. 
 
 Some programs may need to be downloaded and manually compiled and placed into your $PATH variable if Anaconda fails to install it or a dependency is changed and breaks the program. Alternatively, if Anaconda is not being used, you will have to do this manually for each program. On OSX and Linux, there should be a file called ".bashrc" or ".bash_profile" that has a list of your programs and their absolute paths (i.e. location on the computer), which the terminal uses to locate the program when its name is entered. 
 
@@ -123,5 +123,4 @@ After downloading and unzipping the Blast download folder, open the ".bashrc" or
 >
 
 Where the "blast-path" folder contains all the different Blast executables. After restarting your terminal session (the bash file loads on terminal startup), you should now be able to run Blast from any directory. 
-
 
